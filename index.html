@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книгарня "Сторінка"</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="Логотип книгарні" width="40" height="40">
+        <span>Сторінка</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#prices">Ціни</a></li>
+          <li><a href="#order">Замовлення</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+          <li><a href="#" id="loginBtn" class="nav__login">Увійти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1>Книгарня "Сторінка"</h1>
+          <p>Українська та світова література з доставкою по всій Україні. Обирайте книжку, кладіть у кошик і отримуйте вже наступного дня.</p>
+          <a href="#catalog" class="btn">До каталогу</a>
+        </div>
+        <img class="hero__img" src="img/hero.svg" alt="Полиця з книжками" width="600" height="300">
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <h2>Новинки каталогу</h2>
+        <div class="cards">
+          <article class="card">
+            <img src="img/book1.svg" alt="Обкладинка Кобзар" title="Кобзар" width="200" height="280">
+            <h3>Кобзар</h3>
+            <p class="card__author">Тарас Шевченко</p>
+            <p class="card__price">320 грн</p>
+            <button class="btn btn--small" data-title="Кобзар">У кошик</button>
+          </article>
+          <article class="card">
+            <img src="img/book2.svg" alt="Обкладинка Тіні забутих предків" title="Тіні забутих предків" width="200" height="280">
+            <h3>Тіні забутих предків</h3>
+            <p class="card__author">Михайло Коцюбинський</p>
+            <p class="card__price">210 грн</p>
+            <button class="btn btn--small" data-title="Тіні забутих предків">У кошик</button>
+          </article>
+          <article class="card">
+            <img src="img/book3.svg" alt="Обкладинка Чистий код" title="Чистий код" width="200" height="280">
+            <h3>Чистий код</h3>
+            <p class="card__author">Роберт Мартін</p>
+            <p class="card__price">560 грн</p>
+            <button class="btn btn--small" data-title="Чистий код">У кошик</button>
+          </article>
+          <article class="card">
+            <img src="img/book4.svg" alt="Обкладинка Маленький принц" title="Маленький принц" width="200" height="280">
+            <h3>Маленький принц</h3>
+            <p class="card__author">Антуан де Сент-Екзюпері</p>
+            <p class="card__price">180 грн</p>
+            <button class="btn btn--small" data-title="Маленький принц">У кошик</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="section section--light">
+      <div class="container">
+        <h2>Умови доставки</h2>
+        <table class="price-table">
+          <caption>Вартість доставки залежно від способу</caption>
+          <thead>
+            <tr>
+              <th>Спосіб</th>
+              <th>Термін</th>
+              <th>Ціна</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Нова пошта (відділення)</td>
+              <td>1-2 дні</td>
+              <td>70 грн</td>
+            </tr>
+            <tr>
+              <td>Кур'єр по Києву</td>
+              <td>в день замовлення</td>
+              <td>100 грн</td>
+            </tr>
+            <tr>
+              <td>Самовивіз з магазину</td>
+              <td>одразу</td>
+              <td>безкоштовно</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Від 1000 грн доставка безкоштовна</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="lists">
+          <div>
+            <h3>Як зробити замовлення</h3>
+            <ol>
+              <li>Оберіть книжку в каталозі</li>
+              <li>Додайте її в кошик</li>
+              <li>Заповніть форму замовлення</li>
+              <li>Оплатіть при отриманні</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Жанри</h3>
+            <ul class="genres">
+              <li>Художня література
+                <ul>
+                  <li>Українська класика</li>
+                  <li>Зарубіжна проза</li>
+                </ul>
+              </li>
+              <li>Нон-фікшн
+                <ul>
+                  <li>Програмування</li>
+                  <li>Історія</li>
+                </ul>
+              </li>
+              <li>Дитячі книжки</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section">
+      <div class="container">
+        <h2>Форма замовлення</h2>
+        <form class="form" id="orderForm">
+          <label for="name">Ім'я</label>
+          <input type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+380..." required>
+
+          <label for="book">Книжка</label>
+          <select id="book" name="book">
+            <option>Кобзар</option>
+            <option>Тіні забутих предків</option>
+            <option>Чистий код</option>
+            <option>Маленький принц</option>
+          </select>
+
+          <label for="comment">Коментар</label>
+          <textarea id="comment" name="comment" rows="3"></textarea>
+
+          <label class="form__check"><input type="checkbox" name="gift"> Подарункова упаковка</label>
+
+          <button type="submit" class="btn">Замовити</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 Книгарня "Сторінка"</p>
+      <p>м. Київ, просп. Берестейський, 37 | <a href="mailto:info@storinka.ua">info@storinka.ua</a></p>
+      <p><a href="about.html">Опис предметної галузі</a></p>
+    </div>
+  </footer>
+
+  <div class="modal" id="loginModal">
+    <div class="modal__box">
+      <button class="modal__close" id="closeModal">&times;</button>
+      <h2>Вхід</h2>
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="example@gmail.com">
+        <span class="error" id="emailError"></span>
+
+        <label for="password">Пароль</label>
+        <input type="password" id="password" placeholder="мінімум 6 символів">
+        <span class="error" id="passError"></span>
+
+        <button type="submit" class="btn">Увійти</button>
+        <p class="success" id="loginOk"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
