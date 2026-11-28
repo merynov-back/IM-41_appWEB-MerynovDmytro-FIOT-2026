@@ -184,8 +184,9 @@
   <div class="modal" id="loginModal">
     <div class="modal__box">
       <button class="modal__close" id="closeModal">&times;</button>
-      <h2>Вхід</h2>
+
       <form id="loginForm" novalidate>
+        <h2>Вхід</h2>
         <label for="email">Email</label>
         <input type="email" id="email" placeholder="example@gmail.com">
         <span class="error" id="emailError"></span>
@@ -195,7 +196,29 @@
         <span class="error" id="passError"></span>
 
         <button type="submit" class="btn">Увійти</button>
-        <p class="success" id="loginOk"></p>
+        <p class="switch">Немає акаунту? <a href="#" id="toRegister">Зареєструватися</a></p>
+      </form>
+
+      <form id="regForm" class="hidden" novalidate>
+        <h2>Реєстрація</h2>
+        <label for="regName">Ім'я</label>
+        <input type="text" id="regName" placeholder="Ваше ім'я">
+        <span class="error" id="regNameError"></span>
+
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="example@gmail.com">
+        <span class="error" id="regEmailError"></span>
+
+        <label for="regPass">Пароль</label>
+        <input type="password" id="regPass" placeholder="мінімум 6 символів, хоча б одна цифра">
+        <span class="error" id="regPassError"></span>
+
+        <label for="regPass2">Повторіть пароль</label>
+        <input type="password" id="regPass2">
+        <span class="error" id="regPass2Error"></span>
+
+        <button type="submit" class="btn">Зареєструватися</button>
+        <p class="switch">Вже є акаунт? <a href="#" id="toLogin">Увійти</a></p>
       </form>
     </div>
   </div>

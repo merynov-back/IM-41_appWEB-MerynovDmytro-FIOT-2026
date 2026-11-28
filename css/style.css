@@ -435,6 +435,21 @@ textarea:focus {
   min-height: 1em;
 }
 
+.hidden {
+  display: none !important;
+}
+
+.switch {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.switch a {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
 .success {
   color: var(--green);
   font-weight: bold;

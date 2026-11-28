@@ -29,31 +29,92 @@ document.getElementById("orderForm").addEventListener("submit", (e) => {
   e.target.reset();
 });
 
-// login window (LR4 task 10)
+// login and registration (LR4 task 10)
 const modal = document.getElementById("loginModal");
+const loginBtn = document.getElementById("loginBtn");
 const loginForm = document.getElementById("loginForm");
-const emailInput = document.getElementById("email");
-const passInput = document.getElementById("password");
-const emailError = document.getElementById("emailError");
-const passError = document.getElementById("passError");
-const loginOk = document.getElementById("loginOk");
+const regForm = document.getElementById("regForm");
 
-document.getElementById("loginBtn").addEventListener("click", (e) => {
-  e.preventDefault();
-  modal.classList.add("open");
-});
+function getUsers() {
+  return JSON.parse(localStorage.getItem("users") || "[]");
+}
 
-if (location.hash === "#login") {
+function saveUsers(users) {
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+function getCurrentUser() {
+  return JSON.parse(localStorage.getItem("currentUser") || "null");
+}
+
+function showLogin() {
+  regForm.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+}
+
+function showRegister() {
+  loginForm.classList.add("hidden");
+  regForm.classList.remove("hidden");
+}
+
+function openModal() {
+  showLogin();
   modal.classList.add("open");
 }
 
-document.getElementById("closeModal").addEventListener("click", () => {
+function closeModal() {
   modal.classList.remove("open");
+  loginForm.reset();
+  regForm.reset();
+  modal.querySelectorAll(".error").forEach((el) => (el.textContent = ""));
+}
+
+function updateHeader() {
+  const user = getCurrentUser();
+  if (user) {
+    loginBtn.textContent = `${user.name} (Вийти)`;
+  } else {
+    loginBtn.textContent = "Увійти";
+  }
+}
+
+function logIn(user) {
+  localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+  updateHeader();
+  closeModal();
+}
+
+loginBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (getCurrentUser()) {
+    localStorage.removeItem("currentUser");
+    updateHeader();
+  } else {
+    openModal();
+  }
 });
 
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.remove("open");
+document.getElementById("toRegister").addEventListener("click", (e) => {
+  e.preventDefault();
+  showRegister();
 });
+
+document.getElementById("toLogin").addEventListener("click", (e) => {
+  e.preventDefault();
+  showLogin();
+});
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeModal();
+});
+
+if (location.hash === "#login" && !getCurrentUser()) {
+  openModal();
+}
+
+updateHeader();
 
 function checkEmail(value) {
   const re = /^[\w.-]+@[\w-]+\.[a-z]{2,}$/i;
@@ -71,15 +132,57 @@ function checkPassword(value) {
 
 loginForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const emailMsg = checkEmail(emailInput.value.trim());
-  const passMsg = checkPassword(passInput.value);
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const pass = document.getElementById("password").value;
 
-  emailError.textContent = emailMsg;
-  passError.textContent = passMsg;
-  loginOk.textContent = "";
+  let emailMsg = checkEmail(email);
+  let passMsg = pass === "" ? "Введіть пароль" : "";
 
   if (emailMsg === "" && passMsg === "") {
-    loginOk.textContent = `Вітаємо, ${emailInput.value.split("@")[0]}!`;
-    loginForm.reset();
+    const user = getUsers().find((u) => u.email === email);
+    if (!user) {
+      emailMsg = "Користувача з таким email не знайдено";
+    } else if (user.password !== pass) {
+      passMsg = "Невірний пароль";
+    } else {
+      logIn(user);
+      return;
+    }
   }
+
+  document.getElementById("emailError").textContent = emailMsg;
+  document.getElementById("passError").textContent = passMsg;
+});
+
+regForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("regPass").value;
+  const pass2 = document.getElementById("regPass2").value;
+
+  let nameMsg = "";
+  if (name === "") nameMsg = "Введіть ім'я";
+  else if (name.length < 2) nameMsg = "Ім'я занадто коротке";
+
+  let emailMsg = checkEmail(email);
+  if (emailMsg === "" && getUsers().some((u) => u.email === email)) {
+    emailMsg = "Такий email вже зареєстровано";
+  }
+
+  const passMsg = checkPassword(pass);
+  const pass2Msg = pass2 !== pass ? "Паролі не співпадають" : "";
+
+  document.getElementById("regNameError").textContent = nameMsg;
+  document.getElementById("regEmailError").textContent = emailMsg;
+  document.getElementById("regPassError").textContent = passMsg;
+  document.getElementById("regPass2Error").textContent = pass2Msg;
+
+  if (nameMsg || emailMsg || passMsg || pass2Msg) return;
+
+  const user = { name, email, password: pass };
+  const users = getUsers();
+  users.push(user);
+  saveUsers(users);
+  logIn(user);
 });
