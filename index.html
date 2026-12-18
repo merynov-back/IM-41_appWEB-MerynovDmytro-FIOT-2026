@@ -20,6 +20,7 @@
         <ul class="nav__list">
           <li><a href="#catalog">Каталог</a></li>
           <li><a href="#prices">Ціни</a></li>
+          <li><a href="#cart">Кошик <span class="badge" id="cartCount">0</span></a></li>
           <li><a href="#order">Замовлення</a></li>
           <li><a href="about.html">Про проєкт</a></li>
           <li><a href="#" id="loginBtn" class="nav__login">Увійти</a></li>
@@ -43,35 +44,20 @@
     <section id="catalog" class="section">
       <div class="container">
         <h2>Новинки каталогу</h2>
-        <div class="cards">
-          <article class="card">
-            <img src="img/book1.svg" alt="Обкладинка Кобзар" title="Кобзар" width="200" height="280">
-            <h3>Кобзар</h3>
-            <p class="card__author">Тарас Шевченко</p>
-            <p class="card__price">320 грн</p>
-            <button class="btn btn--small" data-title="Кобзар">У кошик</button>
-          </article>
-          <article class="card">
-            <img src="img/book2.svg" alt="Обкладинка Тіні забутих предків" title="Тіні забутих предків" width="200" height="280">
-            <h3>Тіні забутих предків</h3>
-            <p class="card__author">Михайло Коцюбинський</p>
-            <p class="card__price">210 грн</p>
-            <button class="btn btn--small" data-title="Тіні забутих предків">У кошик</button>
-          </article>
-          <article class="card">
-            <img src="img/book3.svg" alt="Обкладинка Чистий код" title="Чистий код" width="200" height="280">
-            <h3>Чистий код</h3>
-            <p class="card__author">Роберт Мартін</p>
-            <p class="card__price">560 грн</p>
-            <button class="btn btn--small" data-title="Чистий код">У кошик</button>
-          </article>
-          <article class="card">
-            <img src="img/book4.svg" alt="Обкладинка Маленький принц" title="Маленький принц" width="200" height="280">
-            <h3>Маленький принц</h3>
-            <p class="card__author">Антуан де Сент-Екзюпері</p>
-            <p class="card__price">180 грн</p>
-            <button class="btn btn--small" data-title="Маленький принц">У кошик</button>
-          </article>
+        <p class="hint">Натисніть на книжку, щоб переглянути опис.</p>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section id="cart" class="section section--cart">
+      <div class="container">
+        <h2>Кошик</h2>
+        <p class="cart__empty" id="cartEmpty">Кошик порожній. Додайте книжку з каталогу.</p>
+        <ul class="cart__list" id="cartList"></ul>
+        <div class="pagination" id="pagination"></div>
+        <div class="cart__bottom" id="cartBottom">
+          <p>Разом: <b id="cartTotal">0</b> грн</p>
+          <button class="btn btn--small btn--light" id="cartClear">Очистити кошик</button>
         </div>
       </div>
     </section>
@@ -160,6 +146,10 @@
             <option>Тіні забутих предків</option>
             <option>Чистий код</option>
             <option>Маленький принц</option>
+            <option>Лісова пісня</option>
+            <option>Енеїда</option>
+            <option>Гаррі Поттер і філософський камінь</option>
+            <option>Захар Беркут</option>
           </select>
 
           <label for="comment">Коментар</label>
@@ -223,6 +213,14 @@
     </div>
   </div>
 
+  <div class="modal" id="bookModal">
+    <div class="modal__box modal__box--book">
+      <button class="modal__close" id="closeBook">&times;</button>
+      <div class="book" id="bookInfo"></div>
+    </div>
+  </div>
+
+  <script src="js/books.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
